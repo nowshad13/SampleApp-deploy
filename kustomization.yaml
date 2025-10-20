@@ -1,0 +1,7 @@
+resources:
+  - deployment.yaml
+  - service.yaml
+
+images:
+  - name: 669443521868.dkr.ecr.ap-south-1.amazonaws.com/dbtestap
+    newTag: PLACEHOLDER

@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dbtester
+spec:
+  minReadySeconds: 10
+  replicas: 2
+  selector:
+    matchLabels:
+      app: dbcontester
+  strategy:
+    rollingUpdate:
+      maxSurge: 50%
+      maxUnavailable: 50%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: dbcontester
+    spec:
+      containers:
+        - name: dbcontester
+          image: 669443521868.dkr.ecr.ap-south-1.amazonaws.com/dbtestap:PLACEHOLDER
+          ports:
+            - containerPort: 8080
+              protocol: TCP
